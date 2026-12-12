@@ -1,0 +1,11 @@
+{
+  "order": 6,
+  "title": "Finitions",
+  "description": "Carrelage, parquet, revêtements, plâtrerie et peinture : les détails qui font un intérieur réussi.",
+  "works": [
+    "Carrelage",
+    "Parquet",
+    "Plâtrerie",
+    "Peinture"
+  ]
+}

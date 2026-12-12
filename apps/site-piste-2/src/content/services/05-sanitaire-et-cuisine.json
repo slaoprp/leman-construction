@@ -1,0 +1,11 @@
+{
+  "order": 5,
+  "title": "Sanitaire et cuisine",
+  "description": "Installations sanitaires et pose de cuisine, finitions impeccables et fournitures choisies avec vous.",
+  "works": [
+    "Salles de bain",
+    "Cuisines",
+    "Plomberie",
+    "Fournitures"
+  ]
+}

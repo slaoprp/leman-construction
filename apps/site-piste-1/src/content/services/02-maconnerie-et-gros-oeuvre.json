@@ -1,0 +1,11 @@
+{
+  "order": 2,
+  "title": "Maçonnerie et gros œuvre",
+  "description": "Fondations, murs porteurs, dalles, renforcement de structure : des travaux réalisés avec soin et livrés dans les délais.",
+  "works": [
+    "Fondations",
+    "Murs porteurs",
+    "Dalles",
+    "Terrassement"
+  ]
+}

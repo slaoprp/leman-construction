@@ -1,0 +1,14 @@
+{
+  "$schema": "./site.config.schema.json",
+  "logo": "current",
+  "sections": [
+    { "id": "hero", "variant": "A" },
+    { "id": "about", "variant": "A" },
+    { "id": "services", "variant": "B" },
+    { "id": "projects", "variant": "B" },
+    { "id": "process", "variant": "B" },
+    { "id": "reviews", "variant": "B" },
+    { "id": "faq", "variant": "B" },
+    { "id": "contact", "variant": "B" }
+  ]
+}

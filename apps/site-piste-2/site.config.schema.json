@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Configuration du site Léman Construction",
+  "description": "Choisit le logo et, pour chaque section, sa version (A, B ou C). L'ordre de la liste est l'ordre de la page ; une section absente est masquée.",
+  "type": "object",
+  "required": [
+    "logo",
+    "sections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "logo": {
+      "description": "Identifiant du logo ; voir la page /logos.",
+      "enum": [
+        "current",
+        "plain-block",
+        "brickwork",
+        "three-steps",
+        "mason-square",
+        "plumb-line",
+        "interlocked",
+        "site-plate",
+        "lc-monogram",
+        "square-stamp"
+      ]
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "variant"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "hero",
+              "services",
+              "about",
+              "projects",
+              "process",
+              "reviews",
+              "faq",
+              "contact"
+            ]
+          },
+          "variant": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

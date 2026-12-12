@@ -1,0 +1,39 @@
+---
+import '@saas-blueprint/site-kit/styles/engine.css'
+import '../styles/site.css'
+import type { SectionId } from '@saas-blueprint/site-kit/site-config'
+import type { LogoId } from '../brand/logos'
+import { SiteFooter, SiteHeader } from '../components'
+import { meta } from '../site'
+
+interface Props {
+  logo: LogoId
+  sectionIds: SectionId[]
+  isPreview?: boolean
+}
+
+const { logo, sectionIds, isPreview = false } = Astro.props
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {isPreview && <meta name="robots" content="noindex" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={meta.fonts} />
+  </head>
+  <body data-preview-label={isPreview ? meta.previewLabel : undefined} data-logo={logo}>
+    <SiteHeader logo={logo} sections={sectionIds} />
+    <main><slot /></main>
+    <SiteFooter logo={logo} />
+    <script>
+      import { startEngineFromPage } from '@saas-blueprint/site-kit/engine'
+      startEngineFromPage()
+    </script>
+  </body>
+</html>

@@ -4,4 +4,7 @@ packages:
   - "apps/backoffice"
   - "apps/desktop"
   - "apps/mobile"
+  - "apps/site-piste-1"
+  - "apps/site-piste-2"
+  - "apps/site-piste-3"
   - "packages/*"

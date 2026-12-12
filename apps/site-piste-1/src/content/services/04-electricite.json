@@ -1,0 +1,11 @@
+{
+  "order": 4,
+  "title": "Électricité",
+  "description": "Rénovation d'installations, remise aux normes, bornes de recharge et panneaux solaires, avec du matériel de qualité.",
+  "works": [
+    "Remise aux normes",
+    "Bornes de recharge",
+    "Panneaux solaires",
+    "Éclairage"
+  ]
+}
