@@ -3,12 +3,12 @@
   "logo": "current",
   "sections": [
     { "id": "hero", "variant": "A" },
-    { "id": "services", "variant": "A" },
-    { "id": "about", "variant": "A" },
+    { "id": "services", "variant": "B" },
+    { "id": "about", "variant": "B" },
     { "id": "projects", "variant": "A" },
-    { "id": "process", "variant": "A" },
+    { "id": "process", "variant": "B" },
     { "id": "reviews", "variant": "A" },
-    { "id": "faq", "variant": "A" },
-    { "id": "contact", "variant": "A" }
+    { "id": "faq", "variant": "B" },
+    { "id": "contact", "variant": "C" }
   ]
 }
