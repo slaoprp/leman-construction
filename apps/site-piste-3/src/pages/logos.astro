@@ -1,0 +1,91 @@
+---
+import { logoIds, logos, palette } from '../brand/logos'
+import { meta } from '../site'
+
+/* Toutes les options de logo, en clair, en sombre et en petite taille.
+   L'identifiant affiché est la valeur à mettre dans site.config.json (clé « logo »). */
+const card = '#f6f5f1'
+const entries = logoIds.map((id, index) => {
+  const logo = logos[id]
+  return {
+    id,
+    number: String(index + 1).padStart(2, '0'),
+    name: logo.name,
+    description: logo.description,
+    light: logo.lockup({ ...palette.light, background: card }),
+    dark: logo.lockup(palette.dark),
+    icon: logo.icon({ ...palette.light, background: card }),
+  }
+})
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Logos, toutes les options</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={meta.fonts} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" />
+  </head>
+  <body style={`--dk:${palette.dark.background};--card:${card}`}>
+    <div class="wrap">
+      <header>
+        <h1>Logos, toutes les options</h1>
+        <p>
+          Chaque option en clair, en sombre et en petite taille. Pour l'utiliser, écrivez son identifiant dans
+          <code>site.config.json</code>, clé <code>"logo"</code>.
+        </p>
+      </header>
+      <div class="grid">
+        {
+          entries.map((entry) => (
+            <article class="card">
+              <div class="lt" set:html={entry.light} />
+              <div class="row">
+                <div class="dk" set:html={entry.dark} />
+                <div class="sm" set:html={entry.icon} />
+              </div>
+              <div class="tx">
+                <b><span>{entry.number}</span>{entry.name}</b>
+                <p>{entry.description}</p>
+                <code>"logo": "{entry.id}"</code>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+    <script>
+      import { fitLogos } from '@saas-blueprint/site-kit/engine'
+      fitLogos()
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ecebe6; color: #111; font: 15px/1.55 Geist, system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 28px 80px; }
+  header { margin-bottom: 36px; }
+  h1 { font: 600 36px/1.1 Geist, sans-serif; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: 8px 0 0; color: #6b6860; max-width: 70ch; }
+  code { font: 13px ui-monospace, monospace; background: #f1efe9; padding: 2px 6px; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .lt { background: var(--card); height: 220px; display: grid; place-items: center; padding: 30px; }
+  .lt svg { width: min(320px, 90%); height: auto; max-height: 150px; overflow: visible; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; }
+  .dk { background: var(--dk); height: 110px; display: grid; place-items: center; padding: 18px; }
+  .dk svg { width: min(220px, 85%); height: auto; max-height: 80px; overflow: visible; }
+  .sm { background: var(--card); border-left: 1px solid #eee; display: flex; align-items: center; justify-content: center; }
+  .sm svg { height: 34px; width: auto; }
+  .tx { padding: 18px 22px 22px; }
+  .tx b { font: 600 19px/1.2 Geist, sans-serif; }
+  .tx b span { font: 500 12px Geist; color: #8a877f; margin-right: 8px; letter-spacing: 0.1em; }
+  .tx p { margin: 6px 0 10px; color: #6b6860; }
+  @media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

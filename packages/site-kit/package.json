@@ -1,0 +1,31 @@
+{
+  "name": "@saas-blueprint/site-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "//": "Socle commun des trois sites vitrines Léman Construction (apps/site-piste-*) : contenu de l'entreprise, lecture du fichier site.config.json, moteur d'animations côté navigateur et petits composants Vue partagés. Source lue telle quelle par Astro (vite), sans compilation.",
+  "exports": {
+    "./content": "./src/content.ts",
+    "./site-config": "./src/site-config.ts",
+    "./logo": "./src/logo.ts",
+    "./engine": "./src/engine/index.ts",
+    "./components/*": "./src/components/*",
+    "./styles/*": "./src/styles/*",
+    "./sections": "./src/sections.ts",
+    "./format": "./src/format.ts"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^1.6.1",
+    "vue": "^3.5.44",
+    "vue-tsc": "^2.2.12"
+  }
+}

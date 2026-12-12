@@ -1,0 +1,38 @@
+---
+import '@saas-blueprint/site-kit/styles/preview.css'
+import { chosenVariant, SECTION_IDS, VARIANT_IDS } from '@saas-blueprint/site-kit/site-config'
+import { SECTION_PLACES } from '@saas-blueprint/site-kit/sections'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { sections } from '../sections'
+import { site } from '../site'
+
+/* Toutes les versions de toutes les sections, avec un sélecteur A/B/C.
+   Elle s'ouvre sur les choix de site.config.json ; « Copier la configuration »
+   rend le JSON des choix faits ici. */
+const configured = site.sections.map((choice) => choice.id)
+const order = [...configured, ...SECTION_IDS.filter((id) => !configured.includes(id))]
+const blocks = order.map((id) => ({
+  id,
+  ...SECTION_PLACES[id],
+  pick: chosenVariant(site, id),
+  variants: VARIANT_IDS.map((variant) => ({
+    variant,
+    title: sections[id][variant].title,
+    Variant: sections[id][variant].component as any,
+  })),
+}))
+---
+
+<BaseLayout logo={site.logo} sectionIds={[...SECTION_IDS]} isPreview>
+  {
+    blocks.map(({ id, anchor, label, pick, variants }) => (
+      <section class="sec" id={anchor} data-sec={id} data-name={label} data-pick={pick}>
+        {variants.map(({ variant, title, Variant }) => (
+          <div class="v" data-v={variant} data-t={title} hidden={variant !== pick}>
+            <Variant />
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</BaseLayout>

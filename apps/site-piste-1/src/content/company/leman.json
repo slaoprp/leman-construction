@@ -1,0 +1,18 @@
+{
+  "phone": "078 777 67 67",
+  "phoneHref": "tel:+41787776767",
+  "email": "info@leman-construction.ch",
+  "address": "Route Cantonale 8, 1077 Servion",
+  "hours": "Lundi au vendredi, 8 h – 18 h",
+  "mapsUrl": "https://www.google.com/maps?cid=17195608327889571778",
+  "rating": "4,9",
+  "reviewCount": 18,
+  "moreServices": [
+    "Démolition",
+    "Terrassement",
+    "Paysagisme",
+    "Petits travaux",
+    "Déménagement et nettoyage",
+    "Placement de personnel"
+  ]
+}

@@ -5,7 +5,11 @@
       "apps/backoffice/src",
       "apps/webapp/src",
       "apps/mobile/src",
-      "apps/desktop/src"
+      "apps/desktop/src",
+      "apps/site-piste-1/src",
+      "apps/site-piste-2/src",
+      "apps/site-piste-3/src",
+      "packages/site-kit/src"
     ],
     "domain": [
       "apps/api/app/core",

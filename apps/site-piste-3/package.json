@@ -1,0 +1,23 @@
+{
+  "name": "@saas-blueprint/site-piste-3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "//": "Site vitrine Léman Construction, piste 3 (faîte et lac). Astro + Vue en TypeScript ; logo et versions des sections choisis dans site.config.json.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/vue": "7.1.1",
+    "@saas-blueprint/site-kit": "workspace:*",
+    "astro": "7.4.1",
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vue-tsc": "^2.2.12"
+  }
+}

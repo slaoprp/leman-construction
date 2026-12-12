@@ -1,0 +1,26 @@
+---
+import { SECTION_PLACES } from '@saas-blueprint/site-kit/sections'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { sections } from '../sections'
+import { site } from '../site'
+
+/* Le site tel que site.config.json le décrit : les sections listées, dans
+   leur ordre, chacune dans la version choisie. */
+const blocks = site.sections.map((choice) => ({
+  ...choice,
+  ...SECTION_PLACES[choice.id],
+  Variant: sections[choice.id][choice.variant].component as any,
+}))
+---
+
+<BaseLayout logo={site.logo} sectionIds={site.sections.map((choice) => choice.id)}>
+  {
+    blocks.map(({ id, anchor, label, variant, Variant }) => (
+      <section class="sec" id={anchor} data-sec={id} data-name={label}>
+        <div class="v" data-v={variant}>
+          <Variant />
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
