@@ -1,0 +1,7 @@
+packages:
+  - "apps/api"
+  - "apps/webapp"
+  - "apps/backoffice"
+  - "apps/desktop"
+  - "apps/mobile"
+  - "packages/*"

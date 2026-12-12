@@ -1,0 +1,39 @@
+# Dependencies
+node_modules
+
+# Environment (single root .env, cf. saas-factory pattern)
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Config locale Xexaflow (chemin absolu vers le vault de specs, par machine)
+xexaflow.config.yaml
+!example.xexaflow.config.yaml
+
+# Build
+dist
+build
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+
+# Coverage
+coverage
+
+# SaaS Factory instances (generated)
+apps/instances/
+
+# SaaS Factory instances (generated)
+tools/ai-station/workspace/

@@ -1,0 +1,7 @@
+{
+  "name": "saas-blueprint-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}

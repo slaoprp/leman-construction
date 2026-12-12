@@ -1,0 +1,194 @@
+name: Core Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Required for git diff in TDD check
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Audit Architecture
+        run: pnpm audit:architecture
+
+      # Le plancher de fin de tour (scripts/verify.checks.mjs) : les mêmes
+      # audits que le hook Stop, pour que la CI ne soit pas plus indulgente.
+      - name: Floor audits
+        run: pnpm verify
+
+      - name: Production dependencies (high/critical)
+        run: pnpm audit:dependencies
+
+      - name: Enforce TDD
+        run: pnpm tdd:enforce
+        env:
+          # Rien n'est indexé en CI : sans base, le contrôle passait à vide.
+          TDD_BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+
+      - name: Run Core Tests with Coverage
+        run: pnpm --filter @saas-blueprint/api test:coverage
+
+      - name: Typecheck packages
+        run: pnpm typecheck:packages
+
+      - name: Run package tests with coverage
+        run: pnpm test:packages:coverage
+
+      # Chaque surface a une commande qui la compile : API, back-office,
+      # desktop, mobile, webapp.
+      - name: Typecheck and build every surface
+        run: pnpm check:surfaces
+
+      - name: Run front app tests (backoffice)
+        run: pnpm test:apps:front
+
+
+  # La coque native : elle n'avait jamais compilé (icônes ignorées par git).
+  desktop-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Compile and test the shell
+        run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+
+  # Les parcours au navigateur : le back-office démarre, sans ressource refusée
+  # par sa politique de contenu. Jamais lancés en CI avant le 2026-10-18.
+  browser-journeys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Install Chromium
+        run: pnpm --filter @saas-blueprint/backoffice exec playwright install --with-deps chromium
+
+      - name: Back-office journeys
+        run: pnpm e2e:backoffice
+
+      - name: Keep traces of a failed journey
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: apps/backoffice/test-results
+
+  # L'image de l'API, construite et démarrée comme en production : la commande
+  # de release migre une base VIDE (on compte les tables — sur une base déjà
+  # migrée, « rien à jouer » et « rien trouvé » se ressemblent), puis le
+  # serveur répond et sa sonde nomme la base comme joignable.
+  api-image:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: saas_master
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -f apps/api/Dockerfile -t saas-api .
+
+      - name: Runtime environment
+        run: |
+          grep -vE '^\s*#|^\s*$|^NODE_ENV=|^APP_KEY=' .env.example > ci.env
+          echo "APP_KEY=$(openssl rand -base64 32)" >> ci.env
+
+      - name: Release command migrates an empty database
+        run: |
+          docker run --rm --network host --env-file ci.env saas-api node ace.js migration:run --force
+          tables=$(PGPASSWORD=postgres psql -h localhost -U postgres -d saas_master -tAc \
+            "select count(*) from information_schema.tables where table_schema='public'")
+          echo "tables: $tables"
+          test "$tables" -ge 9
+
+      - name: Server answers and names its dependencies
+        run: |
+          docker run -d --name api --network host --env-file ci.env -e HOST=127.0.0.1 -e PORT=3333 saas-api
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:3333/health && break; sleep 1; done
+          body=$(curl -s -m 10 http://127.0.0.1:3333/health)
+          echo "$body"
+          echo "$body" | grep -q '"master_db":true'
+          echo "$body" | grep -q '"redis":true'
+
+      # Le parcours d'un locataire, de bout en bout : sa base est créée et
+      # migrée, puis l'API sert ses routes avec métrage. Aucune de ces routes
+      # n'avait tourné contre une vraie base avant le 2026-10-18.
+      - name: Tenant journey (migrations, recipes, quotas, metering)
+        run: |
+          set -e
+          export PGPASSWORD=postgres
+          psql -h localhost -U postgres -c "CREATE DATABASE org_demo"
+          echo "PGPASSWORD=postgres" >> ci.env
+          docker run --rm --network host --env-file ci.env -e TENANT_DB_NAME=org_demo saas-api \
+            node ace.js migration:run --connection=tenant --force
+          docker rm -f api && docker run -d --name api --network host --env-file ci.env -e HOST=127.0.0.1 -e PORT=3333 saas-api
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:3333/health && break; sleep 1; done
+          A=http://127.0.0.1:3333; J='Content-Type: application/json'
+          TOKEN=$(curl -sf -X POST -H "$J" -d '{"email":"ci@demo.test","password":"motdepasse123"}' $A/v1/auth/register | sed -E 's/.*"value":"([^"]+)".*/\1/')
+          ORG=$(curl -sf -X POST -H "$J" -H "Authorization: Bearer $TOKEN" -d '{"name":"Demo","slug":"demo"}' $A/v1/organizations | sed -E 's/.*"id":"([0-9a-f-]{36})".*/\1/')
+          psql -h localhost -U postgres -d saas_master -c \
+            "UPDATE organizations SET db_provider='postgres', db_host='localhost', db_port=5432, db_name='org_demo', db_username='postgres', db_ssl=false WHERE id='$ORG'"
+          H="Authorization: Bearer $TOKEN"
+          expect() { code=$(curl -s -o /tmp/body -w '%{http_code}' "${@:2}"); cat /tmp/body; echo " → $code"; test "$code" = "$1"; }
+          expect 200 -H "$H" -H "X-Org-Id: $ORG" $A/v1/recipes
+          expect 201 -X POST -H "$H" -H "X-Org-Id: $ORG" -H "$J" -d '{"title":"Tarte","ingredients":["pommes"],"steps":["cuire"]}' $A/v1/recipes
+          expect 200 -H "$H" -H "X-Org-Id: $ORG" $A/tenants/$ORG/quotas/api_request/remaining
+          expect 403 -H "$H" -H "X-Org-Id: $ORG" $A/tenants/00000000-0000-4000-8000-000000000000/quotas/api_request/remaining
+          expect 401 $A/tenants/$ORG/quotas/api_request/remaining
+          sleep 1
+          events=$(psql -h localhost -U postgres -d org_demo -tAc "select count(*) from usage_events")
+          echo "usage_events: $events"; test "$events" -ge 3
+          ! psql -h localhost -U postgres -d org_demo -c "update usage_events set value = 0"
+
+      - name: Server logs on failure
+        if: failure()
+        run: docker logs api || true

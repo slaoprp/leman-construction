@@ -1,0 +1,6 @@
+# Artefacts de build et de test — jamais commites.
+dist
+node_modules
+test-results
+playwright-report
+.playwright

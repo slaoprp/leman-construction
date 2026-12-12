@@ -1,0 +1,281 @@
+# Le vocabulaire technique du projet — ce que le dictionnaire anglais n'a pas.
+#
+# `audit:language` exige que chaque partie d'un identifiant soit un mot ANGLAIS.
+# Le dictionnaire de 1934 ne connaît ni `webhook`, ni `ctx`, ni `mfa` : ce
+# fichier est la liste des exceptions, et il n'y a pas d'autre porte.
+#
+# La règle d'entrée : un terme n'est ici que s'il est technique, anglais ou
+# international. Un mot français n'y a JAMAIS sa place — c'est exactement ce que
+# l'audit existe pour attraper, et l'y glisser reviendrait à désarmer le garde.
+#
+# Un mot par ligne, en minuscules. Les lignes vides et celles qui commencent par
+# `#` sont ignorées.
+
+# ── Abréviations de programmation ────────────────────────────────────────────
+acc
+arg
+args
+app
+apps
+argv
+async
+callback
+callee
+cls
+cmd
+ctx
+cwd
+def
+dep
+deps
+dir
+dirname
+dirs
+env
+expr
+fmt
+frag
+idx
+impl
+info
+ini
+init
+loc
+mcp
+msg
+num
+ops
+pkg
+repo
+res
+src
+stat
+stats
+str
+svc
+tpl
+trx
+utc
+
+# ── Web, protocoles, formats ─────────────────────────────────────────────────
+api
+bom
+# Chrome DevTools Protocol : le canal par lequel un parcours ouvre une vraie
+# session de glisser, là où l'API de haut niveau reste bloquée.
+cdp
+checkbox
+crypto
+csp
+css
+# L'adresse qui désigne la machine elle-même — `localhost`, `127.0.0.1`, `::1`.
+# Trois orthographes, un seul serveur : c'est ce que `tenant_credentials` doit
+# savoir pour ne pas prendre le Postgres du poste pour un serveur distant.
+loopback
+csv
+endpoint
+eol
+heic
+href
+hsts
+html
+http
+img
+jpeg
+json
+keydown
+mixin
+namespace
+offline
+online
+otpauth
+payload
+pdf
+pixel
+png
+regex
+rfc
+scrypt
+semver
+serializable
+stylesheet
+svg
+thead
+timestamp
+timezone
+totp
+ttl
+url
+utm
+uuid
+wav
+webhook
+webp
+
+# Le référencement : ce que le site dit de lui-même à Google et aux réseaux.
+attr
+blog
+breadcrumb
+faq
+inline
+keyword
+keywords
+posting
+seo
+sitemap
+slugify
+website
+
+# ── Outils et bibliothèques ──────────────────────────────────────────────────
+# Le back-office : la surface web du produit, et l'adresse que les coques ouvrent pour s'y connecter.
+backoffice
+backend
+baseline
+bodyparser
+bullmq
+dist
+frontend
+# `lib.rs`, le point d'entrée d'une caisse Rust — le fichier que le back-office relit.
+lib
+lua
+nuxt
+pnpm
+raf
+redis
+runtime
+sfc
+vite
+workspace
+worktree
+
+# ── Vocabulaire produit et métier, en anglais ────────────────────────────────
+auth
+autosize
+avatar
+catalog
+catalogs
+config
+database
+debug
+demo
+diag
+diags
+freelance
+inbox
+logout
+middleware
+mfa
+multiline
+onboarded
+onboarding
+readonly
+retryable
+signin
+signup
+upsert
+validator
+waitlist
+
+# ── Sigles du domaine ────────────────────────────────────────────────────────
+chf
+dpr
+dso
+egid
+iid
+itv
+npa
+ttc
+udid
+# VDI 3492 — la mesure de fibres d'amiante dans l'air, et l'appareil qu'on pose.
+vdi
+
+# ── Formes anglaises que le dictionnaire de 1934 ignore ──────────────────────
+descriptor
+boolean
+unprefixed
+addr
+annotatable
+behaviour
+byte
+bytes
+classify
+denied
+# Le poste de bureau : la coque Tauri, et tout ce qui la désigne.
+desktop
+# Proof Key for Code Exchange (RFC 7636) — la connexion par le navigateur des coques natives.
+pkce
+# `<dialog>` de HTML et `role="dialog"` d'ARIA — la graphie du code, que
+# `dialogue` n'a jamais eue dans une balise.
+dialog
+dropped
+email
+emails
+filename
+filepath
+formatted
+has
+ids
+modified
+nav
+occurred
+paid
+planned
+planning
+qty
+sampleable
+# La colonne de navigation d'une interface — un mot de l'écran, pas du
+# dictionnaire, que `AppSidebar` porte déjà.
+sidebar
+scanned
+skipped
+submitted
+submitting
+timeline
+timeout
+trimmed
+uninstall
+unzipped
+username
+verified
+
+# ── Ajouts du blueprint (2026-10-18) ─────────────────────────────────────────
+# Abréviations et termes techniques que le lexique de Diagflows ne portait pas.
+abs
+arr
+btn
+buf
+ctrl
+db
+debounce
+desc
+diff
+editable
+editables
+el
+evaluator
+ext
+frontmatter
+hostname
+iframe
+inc
+jpg
+obj
+org
+orgs
+pg
+postgres
+queryable
+rec
+rollout
+sql
+ssl
+stringified
+stringify
+vars
+widget
+widgets
+req
+stdio
+streamable
+
+# Le nom du système de garde-fous (le second cerveau) — un nom propre.
+fabrique

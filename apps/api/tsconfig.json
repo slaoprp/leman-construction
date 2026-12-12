@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "build",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "#controllers/*": ["app/controllers/*.ts"],
+      "#middleware/*": ["app/middleware/*.ts"],
+      "#models/*": ["app/models/*.ts"],
+      "#services/*": ["app/services/*.ts"],
+      "#infrastructure/*": ["app/infrastructure/*.ts"],
+      "#start/*": ["start/*.ts"],
+      "#config/*": ["config/*.ts"],
+      "#plans/*": ["plans/*.ts"],
+      "#core/*": ["app/core/*.ts"]
+    },
+    "strict": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["node"]
+  },
+  "ts-node": {
+    "swc": true
+  },
+  "include": [
+    "adonisrc.ts",
+    "bin/**/*.ts",
+    "app/**/*.ts",
+    "modules/**/*.ts",
+    "start/**/*.ts",
+    "config/**/*.ts",
+    "plans/**/*.ts",
+    "database/**/*.ts",
+    "types/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "build", "tests"]
+}

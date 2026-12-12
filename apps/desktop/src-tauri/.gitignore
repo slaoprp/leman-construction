@@ -1,0 +1,6 @@
+target/
+gen/schemas/
+# `icons/` et `Cargo.lock` sont versionnés : sans les icônes, la coque ne
+# compilait sur aucun clone (`generate_context!` les lit au build), et une
+# application Rust fige ses dépendances comme pnpm fige les siennes.
+# Les icônes se régénèrent depuis `app-icon.png` : `pnpm tauri icon src-tauri/app-icon.png -o src-tauri/icons`.

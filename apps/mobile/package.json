@@ -1,0 +1,39 @@
+{
+  "name": "@saas-blueprint/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile app (Ionic + Vue 3 + Capacitor). UI Vue/Ionic, plateformes natives iOS/Android via Capacitor.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "cap": "cap",
+    "cap:sync": "cap sync",
+    "cap:open:ios": "cap open ios",
+    "cap:open:android": "cap open android",
+    "ionic": "ionic"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.2",
+    "@capacitor/haptics": "^6.0.3",
+    "@capacitor/keyboard": "^6.0.4",
+    "@capacitor/status-bar": "^6.0.3",
+    "@ionic/vue": "^8.8.19",
+    "@ionic/vue-router": "^8.8.19",
+    "@saas-blueprint/shared": "workspace:*",
+    "ionicons": "^7.4.0",
+    "vue": "^3.5.44",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.2",
+    "@ionic/cli": "^7.2.1",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vue-tsc": "^2.2.12"
+  }
+}

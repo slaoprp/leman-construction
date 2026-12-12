@@ -1,0 +1,30 @@
+{
+  "name": "@saas-blueprint/backoffice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Back-office d'administration (Vite/Vue) — coquille vide où chaque projet branche ses écrans.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@saas-blueprint/shared": "workspace:*",
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/test-utils": "^2.5.1",
+    "jsdom": "^24.1.3",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^1.6.1",
+    "vue-tsc": "^2.2.12"
+  }
+}

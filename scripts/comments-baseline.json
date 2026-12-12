@@ -1,0 +1,65 @@
+{
+  "apps/backoffice/src/App.vue": {
+    "prose": 4
+  },
+  "apps/backoffice/src/components/ui/Eyebrow.vue": {
+    "prose": 2
+  },
+  "apps/backoffice/src/main.ts": {
+    "prose": 2
+  },
+  "apps/webapp/src/App.vue": {
+    "prose": 5
+  },
+  "apps/webapp/src/components/ChartWidget.vue": {
+    "prose": 0
+  },
+  "apps/webapp/src/components/FormWidget.vue": {
+    "prose": 0
+  },
+  "apps/webapp/src/components/LayoutRenderer.vue": {
+    "prose": 0
+  },
+  "apps/webapp/src/components/SectionWidget.vue": {
+    "prose": 0
+  },
+  "apps/webapp/src/components/TableWidget.vue": {
+    "prose": 0
+  },
+  "apps/webapp/src/main.ts": {
+    "prose": 1
+  },
+  "apps/webapp/src/modules/demo-recipe-manager/Recipes.vue": {
+    "prose": 23
+  },
+  "apps/webapp/src/modules/demo-recipe-manager/api.ts": {
+    "prose": 10
+  },
+  "apps/webapp/src/pages/Dashboard.vue": {
+    "prose": 0
+  },
+  "apps/webapp/src/runtime/layoutLoader.ts": {
+    "prose": 0
+  },
+  "apps/webapp/src/runtime/widgetRenderer.ts": {
+    "prose": 0
+  },
+  "apps/mobile/src/App.vue": {
+    "prose": 0
+  },
+  "apps/mobile/src/main.ts": {
+    "prose": 1
+  },
+  "apps/mobile/src/pages/Home.vue": {
+    "prose": 0
+  },
+  "apps/mobile/src/router.ts": {
+    "prose": 0
+  },
+  "apps/desktop/src/App.vue": {
+    "prose": 0
+  },
+  "apps/desktop/src/main.ts": {
+    "prose": 1
+  }
+}

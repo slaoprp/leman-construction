@@ -1,0 +1,41 @@
+{
+  "name": "saas-blueprint",
+  "layers": {
+    "display": [
+      "apps/backoffice/src",
+      "apps/webapp/src",
+      "apps/mobile/src",
+      "apps/desktop/src"
+    ],
+    "domain": [
+      "apps/api/app/core",
+      "packages/shared/src"
+    ],
+    "adapters": [
+      "apps/api/app/infrastructure"
+    ],
+    "tooling": [
+      "scripts"
+    ],
+    "server": [
+      "apps/api/app",
+      "apps/api/modules"
+    ]
+  },
+  "entryPoints": [
+    "apps/backoffice/src/main.ts",
+    "apps/webapp/src/main.ts",
+    "apps/mobile/src/main.ts",
+    "apps/desktop/src/main.ts"
+  ],
+  "commands": {
+    "floor": "pnpm verify",
+    "typecheck": "pnpm typecheck",
+    "test": "pnpm test:unit"
+  },
+  "prose": {
+    "identifiers": "en",
+    "comments": "fr",
+    "instructions": "en"
+  }
+}

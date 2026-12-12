@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+
+import { IgnitorFactory } from '@adonisjs/core/factories'
+
+const ignitor = new IgnitorFactory().create(new URL('./', import.meta.url), {
+  importer: (filePath) => import(filePath),
+})
+await ignitor.ace().handle(process.argv.slice(2))

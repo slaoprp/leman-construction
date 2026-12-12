@@ -1,0 +1,36 @@
+# Les booléens qu'on écrit sans préfixe, et pourquoi.
+#
+# `audit:booleans` exige qu'un booléen — variable, propriété, prop de
+# composant, ou fonction qui en retourne un — commence par `is`, `has`, `can`,
+# `should`, `will`, `was`, `does` ou `with`. Ce fichier est la liste des
+# exceptions, et il n'y a pas d'autre porte.
+#
+# La règle est sans pitié DÉLIBÉRÉMENT. La version nuancée — « un adjectif se
+# passe de préfixe, un nom ou un verbe non » — a été mesurée et écartée : elle
+# criait faux 6 fois sur 8, parce que distinguer un adjectif d'un verbe demande
+# une analyse grammaticale que ce dépôt n'a pas. Et `open`, `close`, `empty`
+# sont AUSSI des verbes : c'est précisément l'ambiguïté que le préfixe lève.
+#
+# Le bénéfice n'apparaît qu'à 100 % : quand tous les booléens sont préfixés, un
+# nom NU dit immédiatement « ceci n'est pas un booléen ». Une convention
+# appliquée aux trois quarts ne dit plus rien.
+#
+# C'est le même retournement que `audit:language` : une liste par EXCEPTION
+# n'a pas d'angle mort — ce qu'elle ne connaît pas, elle le signale.
+#
+# Une ligne = un nom exact. Écrivez la raison au-dessus. Une exception sans
+# raison sera retirée par le prochain lecteur, et il aura raison.
+
+# ── Ce qu'impose une bibliothèque tierce ─────────────────────────────────
+# Rien pour l'instant : ajoutez ici un nom que Vue, Ionic ou une autre
+# dépendance exige littéralement, et que renommer casserait.
+
+# `disabled` : un composant de bouton reprend l'attribut HTML natif, et
+# `<Button disabled>` doit se lire comme `<button disabled>`.
+disabled
+
+# ── Les discriminants de résultat ────────────────────────────────────────
+# `{ ok: true, value } | { ok: false, error }` est la forme des résultats du
+# domaine (`create_organization`, `create_recipe`) : `ok` est la clé que le
+# rétrécissement de type lit, pas une question posée à l'objet.
+ok

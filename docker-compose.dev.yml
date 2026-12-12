@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  webapp:
+    build:
+      context: .
+      dockerfile: docker/webapp.Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "${PREVIEW_PORT:-3000}:3000"
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ENV=development
+    ports:
+      - "${BACKEND_PORT:-3333}:3333"
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ENV=development
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"

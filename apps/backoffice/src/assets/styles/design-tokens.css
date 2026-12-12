@@ -1,0 +1,146 @@
+/**
+ * Design tokens du back-office d'édition.
+ *
+ * Système neutre slate/zinc — inspiré de la structure de l'AtelierView
+ * d'astuce-maison-pro (3 panneaux + topbar + eyebrows mono), mais SANS la
+ * patine "atelier de typographe" (pas de wood/sage/stone, pas de Cormorant,
+ * pas de pattern hachuré, pas de gradient body).
+ *
+ * Vocabulaire :
+ *   --bg        : fond principal (rail + body)
+ *   --surface   : fond carte / panel / input
+ *   --ink       : texte principal (jamais #000)
+ *   --ink-soft  : texte secondaire
+ *   --ink-muted : texte tertiaire (labels, eyebrows)
+ *   --border    : bordure neutre
+ *   --accent    : action primaire (boutons, focus ring)
+ */
+
+:root {
+  /* ─── Palette neutre (slate) ──────────────────────────────────── */
+  --slate-50:  #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
+
+  /* ─── Accent (bleu froid discret) ─────────────────────────────── */
+  --blue-100: #DBEAFE;
+  --blue-500: #3B82F6;
+  --blue-600: #2563EB;
+  --blue-700: #1D4ED8;
+
+  /* ─── Sémantique ──────────────────────────────────────────────── */
+  --bg:           var(--slate-50);
+  --bg-alt:       var(--slate-100);
+  --surface:      #FFFFFF;
+  --ink:          var(--slate-900);
+  --ink-soft:     var(--slate-700);
+  --ink-muted:    var(--slate-500);
+  --border:       var(--slate-200);
+  --border-soft:  var(--slate-100);
+  --border-hover: var(--slate-300);
+  --accent:       var(--blue-600);
+  --accent-soft:  var(--blue-100);
+  --accent-ink:   #FFFFFF;
+  --danger:       #DC2626;
+  --danger-soft:  #FEE2E2;
+  --success:      #15803D;
+  --success-soft: #DCFCE7;
+
+  /* ─── Fonts ───────────────────────────────────────────────────── */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ─── Échelle de taille (rem) ─────────────────────────────────── */
+  --fs-xs:   0.6875rem; /* 11px — eyebrows, badges */
+  --fs-sm:   0.8125rem; /* 13px — labels, secondaire */
+  --fs-base: 0.875rem;  /* 14px — corps UI */
+  --fs-md:   1rem;      /* 16px — titres mineurs */
+  --fs-lg:   1.125rem;  /* 18px — titres de panel */
+  --fs-xl:   1.375rem;  /* 22px — titres principaux */
+
+  /* ─── Espacements (8px base) ──────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ─── Radius (discrets) ───────────────────────────────────────── */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-pill: 999px;
+
+  /* ─── Shadows (très fines, jamais "material") ─────────────────── */
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 24px -6px rgba(15, 23, 42, 0.10), 0 4px 8px -4px rgba(15, 23, 42, 0.06);
+
+  /* ─── Animations ──────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+
+  /* ─── Layout (largeurs fixes des panneaux) ────────────────────── */
+  --topbar-h:    56px;
+  --rail-w:      270px;
+  --panel-w:     320px;
+}
+
+/* ─── Reset minimal ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  height: 100%;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}

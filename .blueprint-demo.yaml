@@ -1,0 +1,29 @@
+# Manifest des modules démo livrés avec saas-blueprint.
+#
+# Convention :
+#   - Code de démo isolé dans un dossier dédié `modules/<demo-name>/`.
+#   - Intégrations dans le code "kernel" enveloppées dans des sentinelles
+#     `// <demo-name>` / `// </demo-name>`.
+#   - Fallback optionnel commenté dans des sentinelles `// <after-strip-demo>`
+#     / `// </after-strip-demo>` (re-activé au strip pour préserver l'état
+#     kernel par défaut).
+#
+# Script de nettoyage : `pnpm strip:demo` (scripts/strip-demo.mjs).
+# Cleanup approfondi (rebrand, seeds, vault) : voir DEMO-CLEANUP-PROMPT.md.
+
+demos:
+  - name: demo-recipe-manager
+    description: >
+      SaaS recipe manager — exerce auth + multi-tenant + quota engine. Une
+      page webapp (login/register → create-org → recipes CRUD avec quota
+      10/mois). Touche ~60% des mécaniques du kernel en réel.
+    sentinel: demo-recipe-manager
+    paths:
+      - apps/api/modules/demo-recipe-manager/
+      - apps/api/tests/modules/demo-recipe-manager/
+      - apps/api/tests/controllers/recipe_controller.test.ts
+      - apps/api/database/migrations/tenant/005_create_recipes.ts
+      - apps/webapp/src/modules/demo-recipe-manager/
+    patches:
+      - apps/api/start/routes.ts
+      - apps/webapp/src/App.vue

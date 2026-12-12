@@ -1,0 +1,64 @@
+{
+  "id": "main",
+  "version": 1,
+  "layout": "grid",
+  "columns": 12,
+  "gap": 16,
+  "widgets": [
+    {
+      "id": "table-1",
+      "type": "table",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 2
+      },
+      "props": {
+        "module": "property",
+        "title": "Properties"
+      },
+      "bindings": {},
+      "events": {},
+      "visible": true
+    },
+    {
+      "id": "table-2",
+      "type": "table",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 2
+      },
+      "props": {
+        "module": "inspection",
+        "title": "Recent Inspections"
+      },
+      "bindings": {},
+      "events": {},
+      "visible": true
+    },
+    {
+      "id": "chart-3",
+      "type": "chart",
+      "position": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 2
+      },
+      "props": {
+        "module": "inspection",
+        "title": "Inspections Over Time"
+      },
+      "bindings": {},
+      "events": {},
+      "visible": true
+    }
+  ],
+  "metadata": {
+    "createdAt": 1773431711588,
+    "updatedAt": 1773431711588
+  }
+}

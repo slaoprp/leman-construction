@@ -1,0 +1,25 @@
+{
+  "name": "@saas-blueprint/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "//": "Contrats partagés noyau pour les programmes Node du monorepo (api, futurs workers, scripts ops), et fonctions pures sans framework communes aux apps clientes (reportRenderFailure). N'inclut PAS de contrats HTTP front-back (un futur packages/api-contracts). Source lue telle quelle en dev ; compilée dans dist/ pour l'API de production (condition saas-runtime).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "saas-runtime": "./dist/index.js",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.6.1",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.1"
+  }
+}

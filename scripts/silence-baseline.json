@@ -1,0 +1,67 @@
+{
+  "apps/webapp/src/modules/demo-recipe-manager/Recipes.vue": {
+    "speaking": 5,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/webapp/src/pages/Dashboard.vue": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/core/billing/billing.service.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/core/metering/enforcement.service.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/core/metering/usage.aggregator.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/core/metering/usage.recorder.ts": {
+    "speaking": 2,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/adapters/stripe_billing_adapter.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/health.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/mcp/mcp.server.factory.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/quota/redis.quota.reservation.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/rate_limit_service.ts": {
+    "speaking": 2,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/redis_client.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  },
+  "apps/api/app/infrastructure/tenant_resolver.ts": {
+    "speaking": 1,
+    "declared": 0,
+    "mute": 0
+  }
+}

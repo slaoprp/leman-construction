@@ -1,0 +1,13 @@
+# Configuration locale Xexaflow — pointeur vers les specs (mémoire longue) du projet.
+#
+# Copier en `xexaflow.config.yaml` (gitignoré) et renseigner les chemins absolus
+# DE TA machine. Chaque dev/CI a son propre fichier — ne pas commiter.
+#
+# Format :
+#   specs_path    : dossier projet dans ton vault de specs (Obsidian / Notion export / repo séparé)
+#   specs_subdir  : sous-dossier des specs VIVANTES (état courant complet, vs archives)
+
+# Pointeur vers le dossier de specs (mémoire longue, vault Obsidian) — source de vérité de l'intention
+specs_path: "/absolute/path/to/your/vault/20_PROJECTS/Saas-blueprint"
+# Sous-dossier des specs vivantes (état courant complet)
+specs_subdir: "blueprint"

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Back-office</title>
+    <!--
+      Politique de contenu. Chaque origine étrangère chargée ici y est nommée :
+      Google Fonts (feuille + fichiers) — l'oublier met toute l'interface en
+      police de secours, sans un mot (la panne Diagflows du 2026-09-08).
+      `audit:csp` compare cette ligne à ce que l'app charge vraiment.
+      connect : l'API change d'origine à chaque déploiement — à resserrer par
+      projet.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* ws://localhost:*; frame-src 'none'; object-src 'none'; base-uri 'self'"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
